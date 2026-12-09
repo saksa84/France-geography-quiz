@@ -6,7 +6,7 @@ Application Android personnelle pour apprendre les **départements français** :
 
 - **101 départements** (96 en métropole, 5 d'outre-mer dans des cartouches) et **18 régions**.
 - Trois questions possibles pour chaque département : son **nom**, son **numéro** (01 à 95, 2A, 2B, 971 à 976), son **chef-lieu**.
-- Modes **Apprendre** (carte à explorer, étiquettes noms / numéros / chefs-lieux), **Trouver**, **Éliminer** et **Saisir** (avec un pavé 0-9 / A / B pour les numéros).
+- Modes **Apprendre** (carte à explorer, étiquettes noms / numéros / chefs-lieux), **Trouver**, **Éliminer** et **Saisir** (avec un pavé 0-9 / A / B pour les numéros, et une question « N° → nom » sans carte : on voit « 15 », on tape « Cantal »).
 - Niveaux par région (carte cadrée sur la région), par grande zone, par tranche de 10 numéros, métropole ou France entière.
 - Résultats détaillés, « rejouer les erreurs », progression et révision des erreurs les plus fréquentes.
 - **47 fleuves et rivières** (version 2) : où ils se jettent, leurs affluents, les départements qu'ils traversent ; niveaux par bassin (Loire, Seine, Rhône, Garonne et Dordogne, mer du Nord, fleuves côtiers), fleuves seuls, rivières seules ou tous.
@@ -42,7 +42,7 @@ APK : `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Tests
 
-145 tests unitaires, dont plusieurs sur les vraies données : liste détaillée dans [`docs/tests-unitaires.md`](docs/tests-unitaires.md).
+148 tests unitaires, dont plusieurs sur les vraies données : liste détaillée dans [`docs/tests-unitaires.md`](docs/tests-unitaires.md).
 
 | Domaine | Tests |
 |---|---:|

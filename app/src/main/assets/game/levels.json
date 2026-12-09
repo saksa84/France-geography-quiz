@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "categories": {
     "departments": {
-      "questionTypes": ["name", "code", "capital"],
+      "questionTypes": ["name", "code", "capital", "nameFromCode"],
       "sections": [
         {
           "name": "Par région",

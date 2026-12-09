@@ -85,7 +85,7 @@ fun ProgressScreen(
                     val sizes = categoryLevels.levels.map { it.id to it.targetIds.size }
                     item(key = "title/${category.name}") { SectionTitle(stringResource(categoryName(category))) }
                     for (mode in listOf(GameMode.FIND, GameMode.ELIMINATE, GameMode.TYPE)) {
-                        for (question in categoryLevels.questionTypes) {
+                        for (question in categoryLevels.questionTypesFor(mode == GameMode.TYPE)) {
                             val key = category.progressKey(mode.name, question)
                             item(key = "mode/$key") {
                                 val percent = (progress.completion(key, sizes) * 100).toInt()

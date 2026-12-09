@@ -144,6 +144,7 @@ La France apporte une nouveauté : un département a **trois choses à retenir**
 | département coloré | taper son **nom** | Saisir |
 | département coloré | taper son **numéro** | Saisir |
 | département coloré | taper son **chef-lieu** | Saisir |
+| numéro seul, **sans carte** (« 15 ») | taper son **nom** | Saisir seulement (`nameFromCode`) |
 
 Le type de question est un paramètre du niveau (`levels.json`), pas un mode codé à part. La progression est enregistrée séparément pour chaque combinaison catégorie × type de question.
 

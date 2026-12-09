@@ -28,6 +28,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +47,7 @@ import io.github.saksa84.francemapquiz.ui.map.ShapeStyle
  * Mode Saisir : le lieu est coloré sur la carte ; on tape son nom, son numéro ou son chef-lieu,
  * sans suggestion. Une seule chance (ou « Passer ») ; ensuite la bonne réponse est affichée.
  * Pour les numéros, un petit pavé (0-9, A, B) remplace le clavier : il ne cache pas la carte.
+ * Pour « Numéro → nom », pas de carte : le numéro est affiché en grand à sa place.
  */
 @Composable
 fun TypeScreen(
@@ -87,7 +89,11 @@ fun TypeScreen(
             }
         },
         map = { modifier ->
-            FranceMap(
+            val shown = state.question.typedOnly
+            val target = (answer?.targetId ?: state.targetId)?.let { data.catalog[it] }
+            if (shown) {
+                ShownValue(target?.let { state.question.shownWithoutMap(it) } ?: "", answer?.correct, modifier)
+            } else FranceMap(
                 geometry = data.geometry,
                 styleOf = { id -> typeStyle(id, state, inLevel, data, capitals) },
                 selectedIds = emptySet(),
@@ -124,6 +130,23 @@ private fun typePrompt(question: QuestionType): Int = when (question) {
     QuestionType.NAME -> R.string.type_prompt_name
     QuestionType.CODE -> R.string.type_prompt_code
     QuestionType.CAPITAL -> R.string.type_prompt_capital
+    QuestionType.NAME_FROM_CODE -> R.string.type_prompt_name_from_code
+}
+
+/**
+ * Ce qu'on montre à la place de la carte (le numéro du département), en très grand.
+ * Pendant le retour, il passe en vert ou en rouge comme le lieu sur la carte.
+ */
+@Composable
+private fun ShownValue(value: String, correct: Boolean?, modifier: Modifier) {
+    val color = when (correct) {
+        null -> QuizColors.Accent
+        true -> QuizColors.Correct
+        false -> QuizColors.Wrong
+    }
+    Box(modifier, contentAlignment = Alignment.Center) {
+        Text(value, color = color, fontSize = 120.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+    }
 }
 
 /** Champ de saisie d'un nom, avec le clavier du téléphone (sans correcteur ni suggestions). */

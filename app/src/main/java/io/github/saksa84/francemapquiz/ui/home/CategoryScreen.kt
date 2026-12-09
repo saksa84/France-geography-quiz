@@ -33,9 +33,10 @@ fun CategoryScreen(
     onBack: () -> Unit,
 ) {
     val sizes = levels?.levels.orEmpty().map { it.id to it.targetIds.size }
-    val questions = levels?.questionTypes.orEmpty()
-    fun completion(mode: GameMode): Float =
-        if (questions.isEmpty()) 0f else questions.sumOf { progress.completion(category.progressKey(mode.name, it), sizes).toDouble() }.toFloat() / questions.size
+    fun completion(mode: GameMode): Float {
+        val questions = levels?.questionTypesFor(mode == GameMode.TYPE).orEmpty()
+        return if (questions.isEmpty()) 0f else questions.sumOf { progress.completion(category.progressKey(mode.name, it), sizes).toDouble() }.toFloat() / questions.size
+    }
 
     QuizBackground {
         Column(Modifier.fillMaxSize()) {

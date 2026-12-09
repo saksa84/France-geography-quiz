@@ -294,7 +294,7 @@ fun PromptWithCaption(text: String, caption: String?) {
 /** Sous-titre d'une consigne de Trouver ou Éliminer : null pour un nom, qui se suffit à lui-même. */
 @Composable
 fun promptCaption(state: GameUiState): String? = when (state.question) {
-    QuestionType.NAME -> null
+    QuestionType.NAME, QuestionType.NAME_FROM_CODE -> null
     QuestionType.CODE -> stringResource(R.string.prompt_caption_code)
     QuestionType.CAPITAL -> stringResource(
         if (state.category == GeoCategory.REGIONS) R.string.prompt_caption_region_capital else R.string.prompt_caption_capital,

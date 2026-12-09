@@ -95,7 +95,7 @@ fun FranceMapQuizApp(vm: AppViewModel = viewModel()) {
             Screen.LEVELS -> LevelSelectScreen(
                 mode = vm.mode,
                 question = vm.question,
-                questionTypes = load.levels[vm.category]?.questionTypes.orEmpty(),
+                questionTypes = load.levels[vm.category]?.questionTypesFor(vm.mode == GameMode.TYPE).orEmpty(),
                 progressKey = vm.progressKey,
                 levels = load.levels[vm.category]?.levels.orEmpty(),
                 progress = vm.progress,

@@ -39,12 +39,33 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun everyNameAndCapital_isAcceptedWithoutAccents() {
+        // Ardèche → « Ardeche », Pyrénées-Orientales → « pyrenees orientales » : aucun accent n'est exigé.
+        fun plain(text: String) = java.text.Normalizer.normalize(text, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
+        for (entity in catalog.entities) {
+            assertTrue(entity.name, checker.isCorrect(entity.id, plain(entity.name), QuestionType.NAME))
+            catalog.capitalOf(entity)?.let { assertTrue(it.name, checker.isCorrect(entity.id, plain(it.name), QuestionType.CAPITAL)) }
+        }
+        assertTrue(name("DEP-07", "ARDECHE"))
+        assertTrue(checker.isCorrect("DEP-07", "Ardeche ", QuestionType.NAME_FROM_CODE))
+    }
+
+    @Test
     fun names_rejectAnyOtherMistake() {
         assertFalse(name("DEP-07", "Ardech"))
         assertFalse(name("DEP-15", "Cantale"))
         assertFalse(name("DEP-15", "Puy-de-Dôme"))
         assertFalse(name("DEP-15", ""))
         assertFalse(name("DEP-15", "   "))
+    }
+
+    @Test
+    fun nameFromCode_expectsTheDepartmentName() {
+        assertTrue(checker.isCorrect("DEP-15", "cantal", QuestionType.NAME_FROM_CODE))
+        assertTrue(checker.isCorrect("DEP-93", "Seine-St-Denis", QuestionType.NAME_FROM_CODE))
+        // Ni le numéro, ni le chef-lieu.
+        assertFalse(checker.isCorrect("DEP-15", "15", QuestionType.NAME_FROM_CODE))
+        assertFalse(checker.isCorrect("DEP-15", "Aurillac", QuestionType.NAME_FROM_CODE))
     }
 
     @Test

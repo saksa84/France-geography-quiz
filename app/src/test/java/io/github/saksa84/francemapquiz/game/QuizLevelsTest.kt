@@ -25,7 +25,7 @@ class QuizLevelsTest {
 
     @Test
     fun questionTypes_perCategory() {
-        assertEquals(listOf(QuestionType.NAME, QuestionType.CODE, QuestionType.CAPITAL), departments.questionTypes)
+        assertEquals(listOf(QuestionType.NAME, QuestionType.CODE, QuestionType.CAPITAL, QuestionType.NAME_FROM_CODE), departments.questionTypes)
         assertEquals(listOf(QuestionType.NAME, QuestionType.CAPITAL), levels.getValue(GeoCategory.REGIONS).questionTypes)
     }
 
@@ -96,5 +96,17 @@ class QuizLevelsTest {
         assertEquals("Cantal", QuestionType.NAME.valueOf(cantal, catalog))
         assertEquals("15", QuestionType.CODE.valueOf(cantal, catalog))
         assertEquals("Aurillac", QuestionType.CAPITAL.valueOf(cantal, catalog))
+        // Numéro → nom : on montre le numéro, sans carte, et l'on attend le nom.
+        assertEquals("Cantal", QuestionType.NAME_FROM_CODE.valueOf(cantal, catalog))
+        assertEquals("15", QuestionType.NAME_FROM_CODE.shownWithoutMap(cantal))
+        assertEquals(null, QuestionType.NAME.shownWithoutMap(cantal))
+    }
+
+    @Test
+    fun nameFromCode_isOfferedOnlyWhenTyping() {
+        assertEquals(listOf(QuestionType.NAME, QuestionType.CODE, QuestionType.CAPITAL), departments.questionTypesFor(typing = false))
+        assertTrue(QuestionType.NAME_FROM_CODE in departments.questionTypesFor(typing = true))
+        // Chaque lieu d'un niveau qui la propose a bien un numéro à montrer.
+        departments.levels.flatMap { it.targetIds }.forEach { assertTrue(it, catalog[it]?.code != null) }
     }
 }

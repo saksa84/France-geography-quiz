@@ -179,6 +179,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun chooseMode(newMode: GameMode) {
         mode = newMode
+        // « Numéro → nom » n'existe que dans Saisir : en Trouver ou Éliminer, on revient au premier type.
+        val types = (loadState as? LoadState.Ready)?.levels?.get(category)?.questionTypesFor(newMode == GameMode.TYPE).orEmpty()
+        if (question !in types) question = types.firstOrNull() ?: QuestionType.NAME
         screen = Screen.LEVELS
     }
 
@@ -380,7 +383,8 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         if (playable.isEmpty()) return
         category = reviewCategory
         question = reviewQuestion
-        mode = GameMode.FIND
+        // Les erreurs se revoient dans Trouver, sauf une question sans carte, qui ne se joue qu'en tapant.
+        mode = if (reviewQuestion.typedOnly) GameMode.TYPE else GameMode.FIND
         val name = getApplication<Application>().getString(R.string.review_level)
         startLevel(QuizLevel("$REVIEW_PREFIX$MISTAKES_SUFFIX", name, section = name, targetIds = playable))
     }

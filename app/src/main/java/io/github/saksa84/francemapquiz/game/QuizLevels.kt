@@ -72,7 +72,10 @@ data class QuizLevel(
 )
 
 /** Niveaux et types de question d'une catégorie. */
-data class CategoryLevels(val questionTypes: List<QuestionType>, val levels: List<QuizLevel>)
+data class CategoryLevels(val questionTypes: List<QuestionType>, val levels: List<QuizLevel>) {
+    /** Types de question jouables dans un mode : ceux sans carte ([QuestionType.typedOnly]) seulement en tapant. */
+    fun questionTypesFor(typing: Boolean): List<QuestionType> = questionTypes.filter { typing || !it.typedOnly }
+}
 
 object QuizLevels {
 

@@ -38,6 +38,7 @@
     <string name="question_name">Nom</string>
     <string name="question_code">Numéro</string>
     <string name="question_capital">Chef-lieu</string>
+    <string name="question_name_from_code">N° → nom</string>
     <plurals name="question_count">
         <item quantity="one">%1$d lieu</item>
         <item quantity="many">%1$d lieux</item>
@@ -70,6 +71,7 @@
     <string name="type_prompt_name">Quel est son nom ?</string>
     <string name="type_prompt_code">Quel est son numéro ?</string>
     <string name="type_prompt_capital">Quel est son chef-lieu ?</string>
+    <string name="type_prompt_name_from_code">Quel département porte ce numéro ?</string>
     <string name="type_placeholder">Votre réponse…</string>
     <string name="type_validate">VALIDER</string>
     <string name="type_skip">Passer</string>

@@ -59,7 +59,7 @@ fun HomeScreen(
 fun categoryCompletion(category: GeoCategory, levels: CategoryLevels?, progress: Progress): Float {
     if (levels == null || levels.questionTypes.isEmpty()) return 0f
     val sizes = levels.levels.map { it.id to it.targetIds.size }
-    val keys = GameMode.entries.flatMap { mode -> levels.questionTypes.map { category.progressKey(mode.name, it) } }
+    val keys = GameMode.entries.flatMap { mode -> levels.questionTypesFor(mode == GameMode.TYPE).map { category.progressKey(mode.name, it) } }
     return keys.sumOf { progress.completion(it, sizes).toDouble() }.toFloat() / keys.size
 }
 

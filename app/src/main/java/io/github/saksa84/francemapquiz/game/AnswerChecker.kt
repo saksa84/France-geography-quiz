@@ -54,7 +54,7 @@ class AnswerChecker(private val catalog: GeoCatalog) {
     fun isCorrect(targetId: String, typed: String, question: QuestionType): Boolean {
         val target = catalog[targetId] ?: return false
         return when (question) {
-            QuestionType.NAME -> matches(target.id, typed)
+            QuestionType.NAME, QuestionType.NAME_FROM_CODE -> matches(target.id, typed)
             QuestionType.CAPITAL -> target.capitalId?.let { matches(it, typed) } == true
             QuestionType.CODE -> target.code != null && CodeNormalizer.normalize(typed) == target.code
         }

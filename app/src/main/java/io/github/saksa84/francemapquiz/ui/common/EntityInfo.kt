@@ -249,4 +249,5 @@ fun questionName(question: QuestionType): Int = when (question) {
     QuestionType.NAME -> R.string.question_name
     QuestionType.CODE -> R.string.question_code
     QuestionType.CAPITAL -> R.string.question_capital
+    QuestionType.NAME_FROM_CODE -> R.string.question_name_from_code
 }
